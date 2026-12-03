@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prolog-necromancer.local/schema/facts.schema.json",
+  "title": "Facts",
+  "description": "Facts about one applicant. Every field is required as a key. A null value means the fact is unknown.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "age",
+    "annual_income",
+    "residence_state",
+    "residence_years",
+    "category",
+    "disability_percentage",
+    "marital_status",
+    "documents_held",
+    "documents_not_held"
+  ],
+  "properties": {
+    "age": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 130,
+      "description": "Applicant's age in whole years. Null if not stated."
+    },
+    "annual_income": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Applicant's total income for one year, in Indian rupees (INR). Convert monthly amounts to yearly only if the text states the monthly amount clearly. Null if not stated."
+    },
+    "residence_state": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Full name of the Indian state where the applicant lives. Null if not stated."
+    },
+    "residence_years": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Number of years the applicant has lived in that state. Null if not stated."
+    },
+    "category": {
+      "type": ["string", "null"],
+      "enum": ["elderly", "widow", "disability", null],
+      "description": "The kind of pension the applicant says they are asking about: elderly, widow or disability. Null if not stated."
+    },
+    "disability_percentage": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Percentage of disability as written on the person's disability certificate. Null if not stated."
+    },
+    "marital_status": {
+      "type": ["string", "null"],
+      "enum": ["single", "married", "widowed", "divorced", "separated", null],
+      "description": "Marital status of the applicant. Null if not stated."
+    },
+    "documents_held": {
+      "type": ["array", "null"],
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "description": "Ids of documents the applicant clearly says they have, chosen only from the allowed list. A document the text does not mention goes in neither documents_held nor documents_not_held. Null if the text says nothing about documents they have."
+    },
+    "documents_not_held": {
+      "type": ["array", "null"],
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "description": "Ids of documents the applicant clearly says they do not have, chosen only from the allowed list. Only list a document here if the text says they lack it. Never list a document here just because it was not mentioned. Null if the text says nothing about documents they lack."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_note": "Cases follow the UNVERIFIED PLACEHOLDER values in rules/sample_widow.pl. When you replace those values with official ones, update the boundary cases next to the parameter they test. Facts not listed are null (unknown).",
+  "scheme": "sample_widow",
+  "cases": [
+    { "name": "eligible: typical", "facts": { "age": 45, "annual_income": 40000, "residence_state": "Sample State", "marital_status": "widowed" }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: boundary on age and income", "facts": { "age": 30, "annual_income": 80000, "residence_state": "Sample State", "marital_status": "widowed" }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: zero income", "facts": { "age": 70, "annual_income": 0, "residence_state": "Sample State", "marital_status": "widowed" }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: state with different case", "facts": { "age": 52, "annual_income": 79999, "residence_state": "SAMPLE state", "marital_status": "widowed" }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: unrelated facts do not matter", "facts": { "age": 33, "annual_income": 10, "residence_state": "Sample State", "marital_status": "widowed", "disability_percentage": 0, "residence_years": 1, "category": "elderly" }, "expect": { "outcome": "eligible" } },
+
+    { "name": "not_eligible: married", "facts": { "age": 45, "annual_income": 40000, "residence_state": "Sample State", "marital_status": "married" }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: single", "facts": { "age": 45, "annual_income": 40000, "residence_state": "Sample State", "marital_status": "single" }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: divorced", "facts": { "age": 45, "annual_income": 40000, "residence_state": "Sample State", "marital_status": "divorced" }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: boundary age one below", "facts": { "age": 29, "annual_income": 40000, "residence_state": "Sample State", "marital_status": "widowed" }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: boundary income one above", "facts": { "age": 45, "annual_income": 80001, "residence_state": "Sample State", "marital_status": "widowed" }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: different state", "facts": { "age": 45, "annual_income": 40000, "residence_state": "Other State", "marital_status": "widowed" }, "expect": { "outcome": "not_eligible" } },
+
+    { "name": "needs_info: everything unknown", "facts": {}, "expect": { "outcome": "needs_info", "missing": ["age", "annual_income", "residence_state", "marital_status"] } },
+    { "name": "needs_info: only age unknown", "facts": { "annual_income": 40000, "residence_state": "Sample State", "marital_status": "widowed" }, "expect": { "outcome": "needs_info", "missing": ["age"] } },
+    { "name": "needs_info: only income unknown", "facts": { "age": 45, "residence_state": "Sample State", "marital_status": "widowed" }, "expect": { "outcome": "needs_info", "missing": ["annual_income"] } },
+    { "name": "needs_info: only state unknown", "facts": { "age": 45, "annual_income": 40000, "marital_status": "widowed" }, "expect": { "outcome": "needs_info", "missing": ["residence_state"] } },
+    { "name": "needs_info: only marital status unknown", "facts": { "age": 45, "annual_income": 40000, "residence_state": "Sample State" }, "expect": { "outcome": "needs_info", "missing": ["marital_status"] } },
+    { "name": "needs_info: strict, unknown income even though married", "facts": { "age": 45, "residence_state": "Sample State", "marital_status": "married" }, "expect": { "outcome": "needs_info", "missing": ["annual_income"] } }
+  ]
+}

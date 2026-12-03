@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run rule tests when a rules file is saved",
+      "trigger": "PostFileSave",
+      "description": "On save of rules/*.pl, run the rule test suite (lint, semantics, table-driven cases, source flags).",
+      "matcher": "(^|[\\\\/])rules[\\\\/][^\\\\/]+\\.pl$",
+      "action": {
+        "type": "command",
+        "command": "npm run test:rules",
+        "timeout": 180
+      }
+    }
+  ]
+}

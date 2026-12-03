@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Regenerate types and extraction prompt when the fact schema changes",
+      "trigger": "PostFileSave",
+      "description": "On save of schema/*.json, regenerate TypeScript types and the extraction prompt, then run the rule tests.",
+      "matcher": "(^|[\\\\/])schema[\\\\/][^\\\\/]+\\.json$",
+      "action": {
+        "type": "command",
+        "command": "npm run gen && npm run test:rules",
+        "timeout": 240
+      }
+    }
+  ]
+}

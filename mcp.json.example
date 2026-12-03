@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "prolog-necromancer": {
+      "command": "npx",
+      "args": ["tsx", "src/mcp/main.ts"],
+      "disabled": false
+    }
+  }
+}

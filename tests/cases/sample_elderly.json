@@ -1,0 +1,26 @@
+{
+  "_note": "Cases follow the UNVERIFIED PLACEHOLDER values in rules/sample_elderly.pl. When you replace those values with official ones, update the boundary cases (the ones named 'boundary') next to the parameter they test. Facts not listed are null (unknown).",
+  "scheme": "sample_elderly",
+  "cases": [
+    { "name": "eligible: typical", "facts": { "age": 70, "annual_income": 50000, "residence_state": "Sample State", "residence_years": 10 }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: boundary on all limits", "facts": { "age": 60, "annual_income": 100000, "residence_state": "Sample State", "residence_years": 3 }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: zero income, very old, state in other case and spacing", "facts": { "age": 99, "annual_income": 0, "residence_state": "  sample   STATE ", "residence_years": 60 }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: unrelated facts do not matter", "facts": { "age": 61, "annual_income": 99999, "residence_state": "Sample State", "residence_years": 4, "marital_status": "widowed", "disability_percentage": 90, "category": "widow" }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: with documents listed", "facts": { "age": 80, "annual_income": 1, "residence_state": "Sample State", "residence_years": 80.5, "documents_held": ["age_proof", "income_proof"] }, "expect": { "outcome": "eligible" } },
+
+    { "name": "not_eligible: boundary age one below", "facts": { "age": 59, "annual_income": 50000, "residence_state": "Sample State", "residence_years": 10 }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: boundary income one above", "facts": { "age": 70, "annual_income": 100001, "residence_state": "Sample State", "residence_years": 10 }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: boundary residence years below", "facts": { "age": 70, "annual_income": 50000, "residence_state": "Sample State", "residence_years": 2.9 }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: different state", "facts": { "age": 70, "annual_income": 50000, "residence_state": "Other State", "residence_years": 10 }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: every condition fails", "facts": { "age": 20, "annual_income": 900000, "residence_state": "Other State", "residence_years": 0 }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: age is a known zero", "facts": { "age": 0, "annual_income": 0, "residence_state": "Sample State", "residence_years": 0 }, "expect": { "outcome": "not_eligible" } },
+
+    { "name": "needs_info: everything unknown", "facts": {}, "expect": { "outcome": "needs_info", "missing": ["age", "annual_income", "residence_state", "residence_years"] } },
+    { "name": "needs_info: only age unknown", "facts": { "annual_income": 50000, "residence_state": "Sample State", "residence_years": 10 }, "expect": { "outcome": "needs_info", "missing": ["age"] } },
+    { "name": "needs_info: only income unknown", "facts": { "age": 70, "residence_state": "Sample State", "residence_years": 10 }, "expect": { "outcome": "needs_info", "missing": ["annual_income"] } },
+    { "name": "needs_info: only state unknown", "facts": { "age": 70, "annual_income": 50000, "residence_years": 10 }, "expect": { "outcome": "needs_info", "missing": ["residence_state"] } },
+    { "name": "needs_info: only residence years unknown", "facts": { "age": 70, "annual_income": 50000, "residence_state": "Sample State" }, "expect": { "outcome": "needs_info", "missing": ["residence_years"] } },
+    { "name": "needs_info: strict, unknown age even though income already fails", "facts": { "annual_income": 900000, "residence_state": "Sample State", "residence_years": 10 }, "expect": { "outcome": "needs_info", "missing": ["age"] } },
+    { "name": "needs_info: strict, unknown state even though age fails", "facts": { "age": 10, "annual_income": 50000, "residence_years": 10 }, "expect": { "outcome": "needs_info", "missing": ["residence_state"] } }
+  ]
+}

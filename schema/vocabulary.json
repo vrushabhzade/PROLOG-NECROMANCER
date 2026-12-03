@@ -1,0 +1,10 @@
+{
+  "_note": "SAMPLE vocabulary of document ids. Replace with the documents named in the official orders for the chosen state. Ids and plain descriptions only. No eligibility criteria here.",
+  "documents": [
+    { "id": "age_proof", "description": "A document that shows the person's date of birth or age" },
+    { "id": "income_proof", "description": "A document that shows the person's income" },
+    { "id": "residence_proof", "description": "A document that shows where the person lives" },
+    { "id": "disability_certificate", "description": "A certificate that states the person's disability and its percentage" },
+    { "id": "death_certificate_of_spouse", "description": "A certificate of the death of the person's husband or wife" }
+  ]
+}

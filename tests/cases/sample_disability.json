@@ -1,0 +1,27 @@
+{
+  "_note": "Cases follow the UNVERIFIED PLACEHOLDER values in rules/sample_disability.pl. When you replace those values with official ones, update the boundary cases next to the parameter they test. Facts not listed are null (unknown).",
+  "scheme": "sample_disability",
+  "cases": [
+    { "name": "eligible: typical", "facts": { "annual_income": 60000, "residence_state": "Sample State", "disability_percentage": 70, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: boundary on percentage and income", "facts": { "annual_income": 120000, "residence_state": "Sample State", "disability_percentage": 55, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: full disability, zero income", "facts": { "annual_income": 0, "residence_state": "Sample State", "disability_percentage": 100, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: certificate among other documents", "facts": { "annual_income": 5000, "residence_state": "Sample State", "disability_percentage": 60, "documents_held": ["age_proof", "disability_certificate", "income_proof"] }, "expect": { "outcome": "eligible" } },
+    { "name": "eligible: age and marital status do not matter", "facts": { "age": 25, "marital_status": "single", "annual_income": 5000, "residence_state": "sample state", "disability_percentage": 80, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "eligible" } },
+
+    { "name": "not_eligible: boundary percentage one below", "facts": { "annual_income": 60000, "residence_state": "Sample State", "disability_percentage": 54, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: boundary income one above", "facts": { "annual_income": 120001, "residence_state": "Sample State", "disability_percentage": 70, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: says they do not have the certificate", "facts": { "annual_income": 60000, "residence_state": "Sample State", "disability_percentage": 70, "documents_not_held": ["disability_certificate"] }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: has other documents, says no certificate", "facts": { "annual_income": 60000, "residence_state": "Sample State", "disability_percentage": 70, "documents_held": ["age_proof", "income_proof"], "documents_not_held": ["disability_certificate"] }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: different state", "facts": { "annual_income": 60000, "residence_state": "Other State", "disability_percentage": 70, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "not_eligible" } },
+    { "name": "not_eligible: disability percentage is a known zero", "facts": { "annual_income": 60000, "residence_state": "Sample State", "disability_percentage": 0, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "not_eligible" } },
+
+    { "name": "needs_info: other documents listed, certificate not mentioned", "facts": { "annual_income": 60000, "residence_state": "Sample State", "disability_percentage": 70, "documents_held": ["age_proof"] }, "expect": { "outcome": "needs_info", "missing": ["documents_held"], "missingDocuments": ["disability_certificate"] } },
+    { "name": "needs_info: empty held list says nothing about the certificate", "facts": { "annual_income": 60000, "residence_state": "Sample State", "disability_percentage": 70, "documents_held": [] }, "expect": { "outcome": "needs_info", "missing": ["documents_held"], "missingDocuments": ["disability_certificate"] } },
+    { "name": "needs_info: everything unknown", "facts": {}, "expect": { "outcome": "needs_info", "missing": ["annual_income", "residence_state", "disability_percentage", "documents_held"] } },
+    { "name": "needs_info: only percentage unknown", "facts": { "annual_income": 60000, "residence_state": "Sample State", "documents_held": ["disability_certificate"] }, "expect": { "outcome": "needs_info", "missing": ["disability_percentage"] } },
+    { "name": "needs_info: only income unknown", "facts": { "residence_state": "Sample State", "disability_percentage": 70, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "needs_info", "missing": ["annual_income"] } },
+    { "name": "needs_info: only documents unknown", "facts": { "annual_income": 60000, "residence_state": "Sample State", "disability_percentage": 70 }, "expect": { "outcome": "needs_info", "missing": ["documents_held"] } },
+    { "name": "needs_info: only state unknown", "facts": { "annual_income": 60000, "disability_percentage": 70, "documents_held": ["disability_certificate"] }, "expect": { "outcome": "needs_info", "missing": ["residence_state"] } },
+    { "name": "needs_info: strict, unknown documents even though percentage fails", "facts": { "annual_income": 60000, "residence_state": "Sample State", "disability_percentage": 10 }, "expect": { "outcome": "needs_info", "missing": ["documents_held"] } }
+  ]
+}
