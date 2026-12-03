@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "LLM extracts facts; Prolog rules alone decide eligibility, with a proof. Informational tool. Confirm with the issuing office.",
+  "license": "MIT",
   "scripts": {
     "gen": "tsx scripts/gen.ts",
     "dev": "concurrently -n api,web \"tsx watch src/server/main.ts\" \"vite\"",

@@ -12,6 +12,7 @@ An eligibility checker for social-assistance pensions (elderly, widow, disabilit
 ![Tests](https://img.shields.io/badge/tests-370%20unit%20%2B%209%20browser-2f9e5f)
 ![MCP](https://img.shields.io/badge/MCP-5%20tools-5a3fd1)
 ![Accessibility](https://img.shields.io/badge/a11y-keyboard%20%C2%B7%2044px%20targets%20%C2%B7%20reduced%20motion-5a3fd1)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 > **Informational tool. Confirm with the issuing office.**
 > All rules in this repository are **UNVERIFIED samples** with placeholder values. They are not real government thresholds.
@@ -41,6 +42,7 @@ An eligibility checker for social-assistance pensions (elderly, widow, disabilit
 - [Project structure](#project-structure)
 - [Non-goals](#non-goals)
 - [Before real use](#before-real-use)
+- [License](#license)
 
 ---
 
@@ -275,7 +277,10 @@ No user accounts, no database, no multi-state coverage, no legal advice.
 2. Replace every placeholder value in `rules/*.pl` from official government orders, and fill each `rule_source`.
 3. Update the document vocabulary in `schema/vocabulary.json` and the table cases in `tests/cases/`.
 4. Use a paid LLM tier or a local model, not a free tier that may keep what is sent.
-5. Choose a license and add a `LICENSE` file (none is set yet).
+
+## License
+
+[MIT](LICENSE) © 2026 Vrushabh Zade. The license covers the code. It does not make the sample rules official, and the tool gives no legal advice.
 
 <div align="center">
 
