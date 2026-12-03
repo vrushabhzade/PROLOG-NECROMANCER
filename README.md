@@ -169,7 +169,7 @@ Check the connection with made-up text: `npm run smoke:llm`.
 | `npm run test:browser` | Real-browser tests with Playwright on installed Microsoft Edge (needs `npm run dev`) |
 | `npm run gen` | Regenerate types, field metadata and the extraction prompt from `schema/` |
 | `npm run smoke:llm` | One real LLM call with a made-up paragraph |
-| `npm run demo` | Record a narrated demo video (about 3:50) into `demo/` (git-ignored) |
+| `npm run demo` | Record a demo video with captions and a spoken voice-over (about 5:40) into `demo/` (git-ignored): WebM, MP4 and `.vtt` subtitles. Uses the offline Windows voices and `ffmpeg`; set `DEMO_VOICE="Microsoft David Desktop"` for a male voice |
 | `npm run mcp` | Start the MCP server on stdio |
 
 ## Writing rules
