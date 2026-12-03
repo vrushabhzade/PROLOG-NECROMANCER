@@ -158,6 +158,16 @@ LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
 
 Check the connection with made-up text: `npm run smoke:llm`.
 
+## Deploy to Vercel
+
+The repo includes `vercel.json`. Vercel runs `npm run build:vercel`, which writes a [Build Output API](https://vercel.com/docs/build-output-api) bundle: the UI as static files, and the API as one Node function that carries the rule and engine files it reads.
+
+1. Import the GitHub repo in Vercel. Leave Framework, Build Command and Output Directory on their defaults; `vercel.json` sets them.
+2. Optional: add `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL` and `LLM_BASE_URL` under **Settings → Environment Variables**, then redeploy. Without them the site still works with **"Enter facts by hand"**.
+3. Test locally first with `npm run build:vercel`.
+
+> ⚠️ A public site with a key set lets **anyone** spend your LLM quota and send text to that provider. Do not use a free-tier key on a public URL where real people may type real details.
+
 ## Commands
 
 | Command | What it does |

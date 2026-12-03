@@ -15,7 +15,8 @@
     "mcp": "tsx src/mcp/main.ts",
     "smoke:llm": "tsx scripts/smoke-llm.ts",
     "test:browser": "playwright test",
-    "demo": "tsx scripts/demo.ts"
+    "demo": "tsx scripts/demo.ts",
+    "build:vercel": "node scripts/build-vercel.mjs"
   },
   "dependencies": {
     "@fastify/static": "^11.0.0",
